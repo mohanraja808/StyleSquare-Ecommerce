@@ -27,6 +27,7 @@ spring:
     problemdetails:
       enabled: true
 server:
+  port: ${SERVER_PORT:${PORT:8080}}
   error:
     include-message: never
   forward-headers-strategy: framework

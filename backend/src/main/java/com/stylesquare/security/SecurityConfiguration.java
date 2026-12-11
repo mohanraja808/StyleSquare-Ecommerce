@@ -68,6 +68,10 @@ public class SecurityConfiguration {
                 .requestMatchers(HttpMethod.GET, "/api/products/**", "/api/recommendations/similar/**",
                     "/api/recommendations/frequently-bought-together/**", "/api/recommendations/trending",
                     "/api/catalog/**", "/actuator/health", "/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
+                .requestMatchers("/api/**").authenticated()
+                .requestMatchers(HttpMethod.GET, "/", "/index.html", "/assets/**", "/editorial/**", "/placeholder.svg",
+                    "/shop", "/product/**", "/login", "/register", "/forgot", "/reset",
+                    "/profile", "/bag", "/wishlist", "/checkout", "/orders", "/orders/**", "/admin").permitAll()
                 .anyRequest().authenticated())
             .oauth2ResourceServer(oauth -> oauth.jwt(config -> config.jwtAuthenticationConverter(jwt)))
             .build();
